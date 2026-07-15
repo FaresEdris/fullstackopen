@@ -3,8 +3,15 @@ const Header = ({ text }) => <h1>{text}</h1>
 const Button = ({ handleClick, text }) => (
   <button onClick={handleClick}>{text}</button>
 )
-// exercise 1.8: unicafe step 3 is already implemented in this file, so no changes are needed here
 const Statistics = ({ good, neutral, bad, all }) => {
+  if (all === 0) {
+    return (
+      <div>
+        <h1>statistics</h1>
+        <p>No feedback given</p>
+      </div>
+    )
+  }
   return (
     <div>
       <h1>statistics</h1>
@@ -13,7 +20,7 @@ const Statistics = ({ good, neutral, bad, all }) => {
       <p>bad: {bad}</p>
       <p>all: {all}</p>
       <p>average: {(good - bad) / all || 0}</p>
-      <p>positive: {all ? (good / all) * 100 : 0} %</p>
+      <p>positive: {(good / all) * 100} %</p>
     </div>
   )
 }
