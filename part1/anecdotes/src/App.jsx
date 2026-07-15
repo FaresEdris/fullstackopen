@@ -4,6 +4,18 @@ const Button = ({ handleClick, text }) => (
     {text}
   </button>
 )
+const MostVoted = ({ anecdotes, votes }) => {
+  const maxVotes = Math.max(...votes)
+  const mostVotedIndex = votes.indexOf(maxVotes)
+  return (
+    <div>
+      <h1>Anecdote with most votes</h1>
+      {anecdotes[mostVotedIndex]}
+      <br />
+      has {maxVotes} votes
+    </div>
+  )
+}
 const App = () => {
   const anecdotes = [
     'If it hurts, do it more often.',
@@ -36,7 +48,7 @@ const App = () => {
       <br />
       <Button handleClick={handleVote} text="vote" />
       <Button handleClick={handleNext} text="next anecdote" />
-      
+      <MostVoted anecdotes={anecdotes} votes={votes} />
     </div>
   )
 }
