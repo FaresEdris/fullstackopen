@@ -3,6 +3,7 @@ const Header = ({ text }) => <h1>{text}</h1>
 const Button = ({ handleClick, text }) => (
   <button onClick={handleClick}>{text}</button>
 )
+// exercise 1.8: unicafe step 3 is already implemented in this file, so no changes are needed here
 const Statistics = ({ good, neutral, bad, all }) => {
   return (
     <div>
