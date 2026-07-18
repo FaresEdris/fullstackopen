@@ -11,6 +11,7 @@ const StatisticLine = ({ text, value }) => (
 )
 const Statistics = ({ good, neutral, bad, all }) => {
   if (all === 0) {
+    
     return (
       <div>
         <h1>statistics</h1>
