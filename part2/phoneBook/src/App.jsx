@@ -24,16 +24,24 @@ const App = () => {
       name: newName,
       number: newNumber,
     }
-    persons.find(person => person.name === newName)
-      ? alert(`${newName} is already added to phonebook`)
-      :
-    personsService.create(personObject)
-      .then(data => {
-        setPersons(persons.concat(data))
+    const existingPerson = persons.find(person => person.name === newName)
+    if (existingPerson) {
+      if (window.confirm(`${newName} is already added to phonebook, replace the old number with a new one?`)) {
+        personsService.update(existingPerson.id, { ...existingPerson, number: newNumber })
+          .then(data => {
+            setPersons(persons.map(p => p.id === existingPerson.id ? data : p))
+            setNewName('')
+            setNewNumber('')
+          })
+      }
+    } else {
+      personsService.create(personObject)
+        .then(data => {
+          setPersons(persons.concat(data))
         setNewName('')
         setNewNumber('')
       })
-    
+    }
   }
 
   const deletePerson = (id) => {
