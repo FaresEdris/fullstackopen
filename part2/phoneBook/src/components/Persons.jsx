@@ -1,8 +1,14 @@
-const Person = ({ person }) => <li>{person.name} {person.number}</li>
-const Persons = ({ persons }) => (
+const Person = ({ person, deletePerson }) => (
+  <li>
+    {person.name} {person.number}
+    <button onClick={() => deletePerson(person.id)}>delete</button>
+  </li>
+)
+
+const Persons = ({ persons, deletePerson }) => (
   <ul>
     {persons.map(person => (
-      <Person key={person.id} person={person} />
+      <Person key={person.id} person={person} deletePerson={deletePerson} />
     ))}
   </ul>
 )
