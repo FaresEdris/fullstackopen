@@ -24,6 +24,11 @@
       "name": "fares",
       "number": "100",
       "id": "cSegs5aTjSU"
+    },
+    {
+      "name": "John",
+      "number": "John",
+      "id": "faVd06nQhow"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
