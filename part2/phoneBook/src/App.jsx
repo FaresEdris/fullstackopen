@@ -11,6 +11,7 @@ const App = () => {
   const [newNumber, setNewNumber] = useState('')
   const [filter, setFilter] = useState('')
   const [notification, setNotification] = useState(null)
+  const [error, setError] = useState(false)
 
   useEffect(() => {
     personsService
@@ -34,6 +35,14 @@ const App = () => {
             setPersons(persons.map(p => p.id === existingPerson.id ? data : p))
             setNewName('')
             setNewNumber('')
+          }).catch(error => {
+            setNotification(`Information of ${existingPerson.name} has already been removed from server`)
+            setError(true)
+            setTimeout(() => {
+              setNotification(null)
+              setError(false)
+            }, 5000)
+            setPersons(persons.filter(p => p.id !== existingPerson.id))
           })
       }
     } else {
@@ -43,6 +52,7 @@ const App = () => {
         setNewName('')
         setNewNumber('')
         setNotification(`Added ${data.name}`)
+        setError(false)
         setTimeout(() => {
           setNotification(null)
         }, 5000)
@@ -69,7 +79,7 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
-      <Notification message={notification} />
+      <Notification message={notification} error={error} />
       <Filter filter={filter} setFilter={setFilter} />
       <h3>add a new</h3>
       <PersonForm

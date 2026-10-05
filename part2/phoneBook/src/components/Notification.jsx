@@ -1,9 +1,10 @@
-const Notifaction = ({ message }) => {
+const Notifaction = ({ message,error }) => {
   if (message === null) {
     return null
   }
+  
   return (
-    <div className="notification">
+    <div className={error === true ? 'error' : 'notification'}>
       {message}
     </div>
   )
